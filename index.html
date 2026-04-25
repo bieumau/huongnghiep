@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Tư Vấn - Mentor GenZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --accent: #3498db;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: var(--white);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        /* Search Box Thực Thụ */
+        .search-container {
+            max-width: 600px;
+            margin: -35px auto 40px;
+            position: relative;
+            display: flex;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 20px 25px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--navy);
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        /* Quote Cards với Icon */
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .quote-card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border-bottom: 4px solid var(--navy);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .quote-card i.main-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px);
+            background: #fff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom-color: var(--accent);
+        }
+
+        /* FAQ */
+        .faq-box { margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+        .faq-header {
+            padding: 20px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease-out;
+            background: #fafafa;
+        }
+
+        /* Form Gửi Câu Hỏi */
+        .ask-section {
+            background: var(--navy);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .ask-section input, .ask-section textarea {
+            width: 100%;
+            max-width: 700px;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: var(--success); transform: scale(1.05); }
+
+        /* Thông báo thành công */
+        #success-msg {
+            display: none;
+            color: var(--success);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer { text-align: center; padding: 40px; color: #888; margin-top: 50px; }
+        /* FAQ (Hệ thống Câu hỏi mở rộng) */
+        .faq-box {
+            background: var(--light-bg);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 20px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            border: 1px solid #eee;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease-out;
+            background: #fff;
+            color: #666;
+        }
+
+        /* Tips Box */
+        .tips-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+        }
+
+        .tip-item i { color: var(--accent); margin-right: 15px; font-size: 1.2rem; }
+.cute-btn {
+        text-decoration: none;
+        background-color: #0a192f; /* Màu xanh than nghiêm túc */
+        color: white;
+        padding: 15px 35px;
+        border-radius: 50px; /* Bo tròn dễ thương */
+        font-weight: bold;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 15px rgba(10, 25, 47, 0.2);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng nhún nhảy */
+        border: 2px solid transparent;
+    }
+
+    .cute-btn:hover {
+        background-color: #112240;
+        transform: translateY(-5px) scale(1.05); /* Bay lên và to ra một chút */
+        box-shadow: 0 10px 20px rgba(10, 25, 47, 0.3);
+        border-color: #64ffda; /* Viền màu xanh ngọc nhẹ nhàng */
+        color: #64ffda;
+    }
+
+    .cute-btn i {
+        font-size: 1.2rem;
+        transition: 0.3s;
+    }
+
+    .cute-btn:hover i {
+        transform: rotate(-15deg); /* Icon ngôi nhà hơi nghiêng khi di chuột */
+    }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-lightbulb"></i> GÓC TƯ VẤN GENZ</h1>
+        <p>Tìm câu trả lời cho hành trình rực rỡ của bạn</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa (vd: Kỹ năng, CNTT, Cô Lan...)">
+        <button class="search-btn" onclick="handleSearch()"><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Lời Khuyên Từ Giáo Viên</h2>
+        <div class="quote-grid" id="quoteGrid">
+            <div class="quote-card" data-tags="cô lan hướng nghiệp sở thích">
+                <i class="fas fa-heart main-icon"></i>
+                <p>"Chọn ngành theo sở thích và năng lực, đừng chạy theo số đông."</p>
+                <span><strong>Cô Lan</strong> - Mentor Hướng nghiệp</span>
+            </div>
+            <div class="quote-card" data-tags="cô lý kỹ năng mềm tâm lý">
+                <i class="fas fa-star main-icon"></i>
+                <p>"Kỹ năng mềm chiếm 75% sự thành công của bạn sau này."</p>
+                <span><strong>Cô Lý</strong> - Chuyên gia Tâm lý</span>
+            </div>
+            <div class="quote-card" data-tags="huy sinh viên cntt lập trình">
+                <i class="fas fa-code main-icon"></i>
+                <p>"Đam mê lập trình đã giúp mình vượt qua những kỳ thi khó nhằn nhất."</p>
+                <span><strong>Anh Huy</strong> - Sinh viên CNTT</span>
+            </div>
+        </div>
+<h2 class="section-title">Câu chuyện từ các bạn học sinh</h2>
+        <div class="quote-grid">
+            <div class="quote-card" style="border-left-color: var(--accent);">
+                <p>"Mình từng phân vân giữa Kinh tế và CNTT. Tham khảo thầy cô đã giúp mình chọn đúng đam mê trên từng con số."</p>
+                <span>– Ánh Tuyết,Lớp 12</span>
+            </div>
+            <div class="quote-card" style="border-left-color: var(--accent);">
+                <p>"Câu lạc bộ khởi nghiệp đã giúp mình nhận ra mình thực sự hợp với Quản trị kinh doanh."</p>
+                <span>– Hà Vy, Lớp 12</span>
+            </div>
+            <div class="quote-card" style="border-left-color: var(--accent);">
+                <p>"Thật sự con đường chọn ngành nghề rất khó khăn với minh,nhưng may tớ đã chọn cách xin lời khuyên từ mọi người về những thắc mắc."</p>
+                <span>– Thanh Trà, Lớp 12</span>
+            </div>
+            <div class="quote-card" style="border-left-color: var(--accent);">
+                <p>"Học đại học hay du học nghề đã khiến tớ từng bận tâm,nhưng may sao biết đến lời khuyên của group,cảm ơn rất nhiều."</p>
+                <span>– Huyền Thư, Lớp 12</span>
+            </div>
+            <div class="quote-card" style="border-left-color: var(--accent);">
+                <p>"thật sự tham khảo ý kiến giúp tớ tìm ra đam mê của mình trên con đường giáo dục,"</p>
+                <span>– Anh Tú, Lớp 12</span>
+            </div>
+        </div>
+        <h2 class="section-title"><i class="fas fa-question-circle"></i> Câu Hỏi Thường Gặp</h2>
+        <div class="faq-box">
+            <div class="faq-header" onclick="toggleFaq(this)">Làm sao để không chọn sai ngành? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-content"><p>Hãy dành thời gian làm trắc nghiệm Holland và tham gia ít nhất 2 buổi workshop hướng nghiệp trước khi nộp hồ sơ.</p></div>
+        </div>
+        <div class="faq-box">
+            <div class="faq-header" onclick="toggleFaq(this)">Làm sao để biết mình phù hợp với ngành nào? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-content"><p>Kết hợp giữa trắc nghiệm (Holland/MBTI) và tham khảo ý kiến từ những người đi trước trong góc tư vấn này.</p></div>
+        </div>
+        <div class="faq-box">
+            <div class="faq-header" onclick="toggleFaq(this)">Em nên học ngoại ngữ nào bây giờ? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-content"><p>Tiếng Anh là bắt buộc, nhưng nếu bạn theo khối ngành kỹ thuật, tiếng Nhật hoặc tiếng Đức là một lợi thế cực lớn.</p></div>
+        </div>
+
+
+    
+        <h2 class="section-title">Cách tận dụng lời khuyên hiệu quả</h2>
+        <div class="tips-container">
+            <div class="tip-item"><i class="fas fa-comments"></i> Chủ động hỏi thầy cô trực tiếp</div>
+            <div class="tip-item"><i class="fas fa-users"></i> Tham gia các buổi hội thảo hướng nghiệp</div>
+            <div class="tip-item"><i class="fas fa-pen-fancy"></i> Ghi chú lại các cột mốc quan trọng</div>
+            <div class="tip-item"><i class="fas fa-search"></i> Trao đổi sâu với bạn bè cùng mục tiêu</div>
+        </div>
+
+        <div class="ask-section">
+    <h2><i class="fas fa-paper-plane"></i> Đăng ký tư vấn hướng nghiệp</h2>
+    <p>Thông tin của bạn sẽ được gửi đến hệ thống để tư vấn phù hợp nhất!</p>
+
+    <form id="myForm">
+        <div class="form-group">
+            <input type="text" name="hoten" placeholder="Họ và tên" required>
+            <input type="text" name="lop" placeholder="Lớp" required>
+            
+            <input type="text" name="sothich" placeholder="Sở thích cá nhân">
+            <input type="text" name="monhoc" placeholder="Môn học yêu thích">
+            <input type="text" name="nganhnghe" placeholder="Ngành nghề quan tâm">
+            <div>
+            <select name="dinhhuong">
+                <option value="">Dự định sau tốt nghiệp</option>
+                <option>Đại học</option>
+                <option>Cao đẳng</option>
+                <option>Học nghề</option>
+                <option>Đi làm</option>
+            </select>
+            </div> <br>
+            <textarea name="khokhan" rows="3" placeholder="Khó khăn khi lựa chọn nghề nghiệp"></textarea>
+            <textarea name="nhucau" rows="3" placeholder="Nhu cầu cần tư vấn"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">GỬI THÔNG TIN <i class="fas fa-arrow-right"></i></button>
+    </form>
+
+    <div id="success-msg"><i class="fas fa-check-circle"></i> Gửi thành công!</div>
+</div>
+    <div style="display: flex; justify-content: center; margin: 50px 0; font-family: 'Segoe UI', sans-serif;">
+    <a href="trangchu.html" class="cute-btn">
+        <i class="fas fa-home-alt"></i> Về trang chủ thôi nào! 🏠✨
+    </a>
+</div>
+    </div>
+
+    <footer>
+        <p>© 2026 Hướng nghiệp Genz - Thắp sáng tiềm năng Việt</p>
+    </footer>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxckhJ4KlXJqtolsQXQIzuhfG9r92D8IfqPVREf_HRwu5A58JzB1Z8NEN6ir1a4909a/exec";
+    const form = document.getElementById('myForm');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const btn = document.querySelector('.btn-submit');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ĐANG GỬI...';
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: new FormData(form),
+            mode: 'no-cors'
+        })
+        .then(() => {
+            btn.innerHTML = "ĐÃ GỬI ✔";
+            document.getElementById('success-msg').style.display = 'block';
+            form.reset();
+        })
+        .catch(() => {
+            alert("❌ Gửi thất bại!");
+        });
+    });
+
+});
+</script>
+</body>
+</html>
